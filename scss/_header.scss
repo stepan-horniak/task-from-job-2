@@ -1,0 +1,299 @@
+.top-bar {
+  // .top-bar__wrapper
+
+  &__wrapper {
+    background-color: var(--backgroundMainLightColor);
+  }
+
+  // .top-bar__container
+
+  &__container {
+    padding-top: toRem(10);
+    padding-bottom: toRem(10);
+  }
+
+  // .top-bar__row
+
+  &__row {
+    display: flex;
+    justify-content: end;
+  }
+
+  // .top-bar__list
+
+  &__list {
+    display: flex;
+    align-items: center;
+    column-gap: toRem(20);
+  }
+
+  // .top-bar__item
+
+  &__item {
+  }
+
+  // .top-bar__link
+
+  &__link {
+    border-radius: var(--mainBorderRadius);
+    background-color: var(--backgroundLightColor);
+    padding: toRem(7);
+    font-size: toRem(12);
+    transition: all 0.3s ease-in-out;
+
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: var(--hoverBackgroundLightColor);
+        color: var(--backgroundLightColor);
+        transition: all 0.3s ease-in-out;
+      }
+    }
+    &.active {
+      background-color: var(--hoverBackgroundLightColor);
+      color: var(--backgroundLightColor);
+    }
+  }
+}
+.header {
+  // .header__container
+
+  &__container {
+    padding-top: toRem(20);
+    padding-bottom: toRem(20);
+    display: flex;
+    flex-direction: column;
+    row-gap: toRem(20);
+  }
+
+  // .header__top
+
+  &__top {
+  }
+
+  // .header__main
+
+  &__main {
+  }
+}
+.top-header {
+  // .top-header__row
+
+  &__row {
+    display: flex;
+    gap: toRem(20);
+
+    @media (max-width: toEm(767.98)) {
+      flex-direction: column;
+    }
+  }
+
+  // .top-header__logo
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    max-height: toRem(50);
+    @media (max-width: toEm(767.98)) {
+      max-height: fit-content;
+    }
+  }
+
+  // .top-header__logo-text
+
+  &__logo-text {
+    border-radius: 50%;
+    background-color: rgb(152, 151, 151);
+    display: flex;
+    justify-content: center;
+
+    padding: toRem(10) toRem(70);
+    border: toRem(15) solid var(--backgroundMainColor);
+    transform: translateY(toRem(-25));
+    color: var(--lightMainColor);
+    font-size: toRem(40);
+    text-transform: capitalize;
+
+    @media (max-width: toEm(767.98)) {
+      transform: translateY(0);
+      padding: toRem(20) toRem(30);
+      border: none;
+      border-radius: inherit;
+      min-width: 100%;
+    }
+  }
+
+  // .top-header__list
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: toRem(20);
+    row-gap: toRem(10);
+    flex-wrap: wrap;
+
+    @media (max-width: toEm(600)) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // .top-header__item
+
+  &__item {
+  }
+
+  // .top-header__link
+
+  &__link {
+    display: flex;
+    column-gap: toRem(5);
+    transition: all 0.3s ease-in-out;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      display: block;
+      width: toRem(15);
+      height: toRem(15);
+      background-color: var(--mainColor);
+      border-radius: 50%;
+    }
+    @media (any-hover: hover) {
+      &:hover {
+        color: var(--hoverColor);
+        transition: all 0.3s ease-in-out;
+      }
+    }
+  }
+}
+.main-header {
+  //.main-header__button-menu
+
+  &__button-menu {
+    display: none;
+
+    @media (max-width: toEm(767.98)) {
+      display: flex;
+      gap: toRem(15);
+      align-items: center;
+      background-color: var(--backgrounMaindButtonColor);
+      color: var(--mainButtonColor);
+      padding: toRem(15);
+      text-transform: uppercase;
+      border-bottom: toRem(3) solid var(--lightMainColor);
+      width: 100%;
+      & > span {
+        overflow: hidden;
+        position: relative;
+        width: toRem(25);
+        height: toRem(20);
+        &::before,
+        &::after,
+        & > span {
+          content: "";
+          transition: all 0.3s ease-in-out;
+          position: absolute;
+          left: 0;
+          width: 100%;
+          height: toRem(4);
+          background-color: var(--mainButtonColor);
+          border-radius: var(--mainBorderRadius);
+        }
+        &::before {
+          top: 0;
+        }
+        &::after {
+          bottom: 0;
+        }
+        & > span {
+          top: 50%;
+          transform: translateY(-50%) translateX(0);
+        }
+
+        &.active {
+          &::before {
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            transition: all 0.3s ease-in-out;
+          }
+          &::after {
+            top: 50%;
+            transform: translateY(-50%) rotate(-45deg);
+            transition: all 0.3s ease-in-out;
+          }
+          & > span {
+            top: 50%;
+            transform: translateX(-150%);
+            transition: all 0.3s ease-in-out;
+          }
+        }
+      }
+    }
+  }
+
+  // .main-header__nav
+
+  &__nav {
+    @media (max-width: toEm(767.98)) {
+      opacity: 0;
+      max-height: 0;
+      visibility: hidden;
+      transition: all 0.3s ease-in-out;
+      &.active {
+        visibility: visible;
+        max-height: toRem(1000);
+        opacity: 1;
+        transition: all 0.3s ease-in-out;
+      }
+    }
+  }
+
+  // .main-header__list
+
+  &__list {
+    display: flex;
+    align-items: center;
+    border-bottom: toRem(3) solid var(--lightMainColor);
+    & > *:not(:last-child) {
+      border-right: toRem(1) solid var(--lightMainColor);
+    }
+
+    @media (max-width: toEm(767.98)) {
+      flex-direction: column;
+      align-items: start;
+      & > *:not(:last-child) {
+        border-right: none;
+      }
+    }
+  }
+
+  // .main-header__item
+
+  &__item {
+    flex: 1 1 auto;
+    @media (max-width: toEm(767.98)) {
+      width: 100%;
+    }
+  }
+
+  // .main-header__link
+
+  &__link {
+    display: flex;
+    justify-content: center;
+    background-color: var(--backgrounMaindButtonColor);
+    color: var(--mainButtonColor);
+    padding: toRem(15) toRem(5);
+    text-transform: uppercase;
+    transition: all 0.3s ease-in-out;
+
+    @media (max-width: toEm(767.98)) {
+      display: block;
+    }
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: var(--hoverBackgroundMainButtonColor);
+        transition: all 0.3s ease-in-out;
+      }
+    }
+  }
+}

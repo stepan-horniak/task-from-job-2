@@ -1,0 +1,40 @@
+@use "sass:math";
+
+//==============function============
+@function toRem($px, $rem: 16) {
+  @return math.div($px, $rem) * 1rem;
+}
+@function toEm($px, $em: 16) {
+  @return math.div($px, $em) * 1em;
+}
+//==========font=====================
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+//===============================
+[class*="__container"] {
+  max-width: toRem(940);
+  margin: 0 auto;
+  padding-left: toRem(20);
+  padding-right: toRem(20);
+}
+body {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  background-color: var(--backgroundMainColor);
+  color: var(--mainColor);
+  font-style: normal;
+  &.active {
+    overflow: hidden;
+  }
+  overflow: auto;
+}
+
+//=================================
+//==============================
+@import "reset";
+@import "colors";
+@import "border";
+@import "header";
+@import "footer";
+
+@import "page";
